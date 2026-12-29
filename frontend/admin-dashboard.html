@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — SkillSwap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="admin-dashboard">
+    <div id="vanta-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark">S</span>
+          <span>SkillSwap Admin</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <div class="user-chip">
+            <span id="header-user-name">Loading...</span>
+            <span class="badge badge-rose" id="header-user-role">admin</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container dash-shell">
+      <div class="dash-header">
+        <div>
+          <h1 style="font-size: 1.85rem; font-weight: 800">Admin Control Center</h1>
+          <p class="muted">
+            Platform telemetry, role-based user management, skill catalogue CRUD, and moderation.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="refresh-all-btn">
+          Refresh Platform Data
+        </button>
+      </div>
+
+      <div class="dash-tabs" role="tablist">
+        <button class="dash-tab active" data-tab="overview">Overview</button>
+        <button class="dash-tab" data-tab="users">User Management</button>
+        <button class="dash-tab" data-tab="skills">Skill Catalogue CRUD</button>
+        <button class="dash-tab" data-tab="sessions">All Sessions</button>
+        <button class="dash-tab" data-tab="moderation">Listings &amp; Reviews</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW STATS -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="stats-grid" id="admin-stats-grid">
+          <article class="glass-card stat-card">
+            <span class="muted">Registered Users</span>
+            <div class="stat-value" id="stat-users-total">—</div>
+            <span class="muted" id="stat-users-sub">Loading...</span>
+          </article>
+          <article class="glass-card stat-card">
+            <span class="muted">Catalogue Skills</span>
+            <div class="stat-value" id="stat-skills-total">—</div>
+            <span class="muted">Verified categories</span>
+          </article>
+          <article class="glass-card stat-card">
+            <span class="muted">Active Listings</span>
+            <div class="stat-value" id="stat-listings-total">—</div>
+            <span class="muted" id="stat-listings-sub">Offers &amp; requests</span>
+          </article>
+          <article class="glass-card stat-card">
+            <span class="muted">Platform Sessions</span>
+            <div class="stat-value" id="stat-sessions-total">—</div>
+            <span class="muted" id="stat-sessions-sub">Loading...</span>
+          </article>
+          <article class="glass-card stat-card">
+            <span class="muted">Peer Reviews</span>
+            <div class="stat-value" id="stat-reviews-total">—</div>
+            <span class="muted">Verified ratings</span>
+          </article>
+        </div>
+
+        <div class="glass card-box">
+          <h3 style="margin-bottom: 0.45rem">MongoDB Persistence &amp; Security Status</h3>
+          <p class="muted">
+            Authenticated via HttpOnly JWT cookie. All user profiles, roles, skills, listings,
+            sessions, attachments, and peer reviews are stored directly in MongoDB.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 2: USER MANAGEMENT -->
+      <section class="tab-panel" id="tab-users">
+        <div class="glass card-box">
+          <div class="toolbar" style="justify-content: space-between">
+            <div>
+              <h3>User Management</h3>
+              <p class="muted">Promote/demote roles or deactivate accounts.</p>
+            </div>
+            <input
+              id="admin-user-search"
+              type="text"
+              class="input"
+              placeholder="Filter users by name, email, role..."
+              style="max-width: 280px"
+            />
+          </div>
+          <div id="admin-users-grid" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SKILL CATALOGUE CRUD -->
+      <section class="tab-panel" id="tab-skills">
+        <div class="panel-grid">
+          <div class="glass card-box">
+            <h3 style="margin-bottom: 0.35rem" id="skill-form-title">Add Catalogue Skill</h3>
+            <p class="muted" style="margin-bottom: 1rem">Create or update verified platform skills.</p>
+            <form id="skill-form" class="form-grid">
+              <input type="hidden" id="edit-skill-id" />
+              <div class="form-group">
+                <label for="skill-name">Skill Name</label>
+                <input id="skill-name" type="text" class="input" placeholder="GraphQL" required />
+              </div>
+              <div class="form-group">
+                <label for="skill-category">Category</label>
+                <input
+                  id="skill-category"
+                  type="text"
+                  class="input"
+                  placeholder="Backend APIs"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="skill-description">Description</label>
+                <textarea
+                  id="skill-description"
+                  class="textarea"
+                  placeholder="Brief overview of the skill..."
+                ></textarea>
+              </div>
+              <div style="display: flex; gap: 0.5rem">
+                <button type="submit" class="btn btn-primary" style="flex: 1">Save Skill</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary hidden"
+                  id="cancel-skill-edit-btn"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass card-box">
+            <div class="toolbar">
+              <input
+                id="skill-search-input"
+                type="text"
+                class="input"
+                placeholder="Search skills..."
+              />
+              <input
+                id="skill-category-input"
+                type="text"
+                class="input"
+                placeholder="Filter category..."
+              />
+              <select id="skill-sort-select" class="select">
+                <option value="name">Name (A-Z)</option>
+                <option value="-name">Name (Z-A)</option>
+                <option value="-createdAt">Newest</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="search-skills-btn">
+                Filter
+              </button>
+            </div>
+            <div id="skills-grid" class="card-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ALL SESSIONS MODERATION -->
+      <section class="tab-panel" id="tab-sessions">
+        <div class="glass card-box">
+          <div class="toolbar" style="justify-content: space-between">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap">
+              <h3 style="margin-right: 0.5rem">All Platform Sessions</h3>
+              <select id="session-status-filter" class="select" style="min-width: 160px">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">
+              Export All Sessions CSV
+            </button>
+          </div>
+          <div id="admin-sessions-list" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LISTINGS & REVIEWS MODERATION -->
+      <section class="tab-panel" id="tab-moderation">
+        <div class="glass card-box" style="margin-bottom: 1.5rem">
+          <div class="toolbar" style="justify-content: space-between">
+            <div>
+              <h3>All Listings Moderation</h3>
+              <p class="muted">Edit or remove any student listing across the platform.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+              <input
+                id="admin-listing-search"
+                type="text"
+                class="input"
+                placeholder="Search listings..."
+                style="min-width: 200px"
+              />
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-listing-filter-btn">
+                Search
+              </button>
+            </div>
+          </div>
+          <div id="admin-listings-grid" class="card-grid"></div>
+        </div>
+
+        <div class="glass card-box">
+          <div style="margin-bottom: 1rem">
+            <h3>All Reviews Moderation</h3>
+            <p class="muted">Deleting a review automatically recalculates the reviewee's rating.</p>
+          </div>
+          <div id="admin-reviews-grid" class="card-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- EDIT LISTING MODAL -->
+    <div class="modal-backdrop" id="edit-listing-modal">
+      <div class="glass modal-card">
+        <div class="modal-header">
+          <h3>Moderate Listing</h3>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-close-modal="edit-listing-modal"
+          >
+            Close
+          </button>
+        </div>
+        <form id="edit-listing-form" class="form-grid">
+          <input type="hidden" id="edit-listing-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edit-listing-level">Level</label>
+              <select id="edit-listing-level" class="select">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-listing-mode">Mode</label>
+              <select id="edit-listing-mode" class="select">
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-listing-availability">Availability</label>
+            <input id="edit-listing-availability" type="text" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="edit-listing-description">Description</label>
+            <textarea id="edit-listing-description" class="textarea"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

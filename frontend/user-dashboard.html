@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student &amp; Moderator Dashboard — SkillSwap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="user-dashboard">
+    <div id="vanta-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark">S</span>
+          <span>SkillSwap</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <div class="user-chip">
+            <span id="header-user-name">Loading...</span>
+            <span class="badge badge-purple" id="header-user-role">student</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container dash-shell">
+      <div class="dash-header">
+        <div>
+          <h1 style="font-size: 1.85rem; font-weight: 800">User Dashboard</h1>
+          <p class="muted">
+            Manage your skill listings, ranked reciprocal matches, booked sessions, and peer reviews.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="refresh-all-btn">
+          Refresh Data
+        </button>
+      </div>
+
+      <div class="dash-tabs" role="tablist">
+        <button class="dash-tab active" data-tab="listings">Listings</button>
+        <button class="dash-tab" data-tab="matches">Ranked Matches</button>
+        <button class="dash-tab" data-tab="sessions">Sessions &amp; Streams</button>
+        <button class="dash-tab" data-tab="reviews">Reviews</button>
+        <button class="dash-tab" data-tab="skills">Skill Catalogue</button>
+        <button class="dash-tab" data-tab="profile">My Profile</button>
+      </div>
+
+      <!-- TAB 1: LISTINGS -->
+      <section class="tab-panel active" id="tab-listings">
+        <div class="panel-grid">
+          <div class="glass card-box" id="create-listing-box">
+            <h3 style="margin-bottom: 0.35rem">Post Skill Listing</h3>
+            <p class="muted" style="margin-bottom: 1rem" id="listing-role-hint">
+              Share a skill you offer or request a skill you want to learn.
+            </p>
+            <form id="create-listing-form" class="form-grid">
+              <div class="form-group">
+                <label for="listing-skill">Skill</label>
+                <select id="listing-skill" class="select" required></select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="listing-type">Type</label>
+                  <select id="listing-type" class="select" required>
+                    <option value="offer">Offer (Teach)</option>
+                    <option value="request">Request (Learn)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="listing-level">Level</label>
+                  <select id="listing-level" class="select" required>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="listing-mode">Preferred Mode</label>
+                <select id="listing-mode" class="select" required>
+                  <option value="online">Online</option>
+                  <option value="offline">Offline (Campus)</option>
+                  <option value="both">Both</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="listing-availability">Availability</label>
+                <input
+                  id="listing-availability"
+                  type="text"
+                  class="input"
+                  placeholder="Weekdays 5-7 PM"
+                />
+              </div>
+              <div class="form-group">
+                <label for="listing-description">Description</label>
+                <textarea
+                  id="listing-description"
+                  class="textarea"
+                  placeholder="Topics covered or goals..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Publish Listing</button>
+            </form>
+          </div>
+
+          <div class="glass card-box">
+            <div class="toolbar">
+              <input
+                id="filter-search"
+                type="text"
+                class="input"
+                placeholder="Search skill, student, keyword..."
+              />
+              <select id="filter-type" class="select">
+                <option value="">All Types</option>
+                <option value="offer">Offers</option>
+                <option value="request">Requests</option>
+              </select>
+              <select id="filter-level" class="select">
+                <option value="">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              <select id="filter-mode" class="select">
+                <option value="">All Modes</option>
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+                <option value="both">Both</option>
+              </select>
+              <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem">
+                <input type="checkbox" id="filter-mine" />
+                My Listings
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="apply-listing-filters">
+                Search
+              </button>
+            </div>
+
+            <div id="listings-grid" class="card-grid"></div>
+
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 1.25rem;
+              "
+            >
+              <span class="muted" id="listings-pagination-info">Page 1 of 1</span>
+              <div style="display: flex; gap: 0.5rem">
+                <button type="button" class="btn btn-secondary btn-sm" id="prev-page-btn">
+                  Prev
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="next-page-btn">
+                  Next
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RANKED MATCHES -->
+      <section class="tab-panel" id="tab-matches">
+        <div class="glass card-box">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 1rem;
+              margin-bottom: 1.25rem;
+            "
+          >
+            <div>
+              <h3>Ranked Skill Matches</h3>
+              <p class="muted">
+                Scoring: +1 Skill Match, +2 Reciprocal Swap, +0.5 Mode Match, +AverageRating / 5.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="reload-matches-btn">
+              Recompute Matches
+            </button>
+          </div>
+          <div id="matches-grid" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SESSIONS & STREAMS -->
+      <section class="tab-panel" id="tab-sessions">
+        <div class="glass card-box">
+          <div class="toolbar" style="justify-content: space-between">
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap">
+              <h3 style="margin-right: 0.5rem">My Sessions</h3>
+              <select id="session-status-filter" class="select" style="min-width: 160px">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap">
+              <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">
+                Export CSV (Transform Stream)
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="open-book-modal-btn">
+                + Book Session
+              </button>
+            </div>
+          </div>
+
+          <div id="sessions-list" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REVIEWS -->
+      <section class="tab-panel" id="tab-reviews">
+        <div class="glass card-box">
+          <div class="toolbar" style="justify-content: space-between">
+            <div>
+              <h3>Peer Reviews</h3>
+              <p class="muted">
+                Ratings recalculate automatically in MongoDB when reviews are submitted or moderated.
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center">
+              <input
+                id="review-user-id-input"
+                type="text"
+                class="input"
+                placeholder="User ID (blank = yours)"
+                style="min-width: 220px"
+              />
+              <button type="button" class="btn btn-secondary btn-sm" id="load-reviews-btn">
+                Load Reviews
+              </button>
+            </div>
+          </div>
+          <div id="reviews-summary" style="margin-bottom: 1rem"></div>
+          <div id="reviews-list" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SKILL CATALOGUE (Read-only for students, Manage for moderators) -->
+      <section class="tab-panel" id="tab-skills">
+        <div class="panel-grid">
+          <div class="glass card-box hidden" id="mod-skill-form-box">
+            <h3 style="margin-bottom: 0.35rem" id="skill-form-title">Add Catalogue Skill</h3>
+            <p class="muted" style="margin-bottom: 1rem">Moderator skill catalogue controls.</p>
+            <form id="skill-form" class="form-grid">
+              <input type="hidden" id="edit-skill-id" />
+              <div class="form-group">
+                <label for="skill-name">Skill Name</label>
+                <input id="skill-name" type="text" class="input" placeholder="React.js" required />
+              </div>
+              <div class="form-group">
+                <label for="skill-category">Category</label>
+                <input
+                  id="skill-category"
+                  type="text"
+                  class="input"
+                  placeholder="Web Development"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="skill-description">Description</label>
+                <textarea
+                  id="skill-description"
+                  class="textarea"
+                  placeholder="Brief overview of the skill..."
+                ></textarea>
+              </div>
+              <div style="display: flex; gap: 0.5rem">
+                <button type="submit" class="btn btn-primary" style="flex: 1">Save Skill</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary hidden"
+                  id="cancel-skill-edit-btn"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass card-box" id="skill-catalogue-list-box" style="grid-column: span 2">
+            <div class="toolbar">
+              <input
+                id="skill-search-input"
+                type="text"
+                class="input"
+                placeholder="Search skills..."
+              />
+              <input
+                id="skill-category-input"
+                type="text"
+                class="input"
+                placeholder="Filter category..."
+              />
+              <select id="skill-sort-select" class="select">
+                <option value="name">Name (A-Z)</option>
+                <option value="-name">Name (Z-A)</option>
+                <option value="-createdAt">Newest</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="search-skills-btn">
+                Filter
+              </button>
+            </div>
+            <div id="skills-grid" class="card-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PROFILE -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="glass card-box" style="max-width: 640px">
+          <h3 style="margin-bottom: 0.35rem">My Profile</h3>
+          <p class="muted" style="margin-bottom: 1.25rem" id="profile-rating-summary">
+            Rating: 0 / 5 (0 reviews)
+          </p>
+          <form id="profile-form" class="form-grid">
+            <div class="form-group">
+              <label for="prof-name">Full Name</label>
+              <input id="prof-name" type="text" class="input" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prof-department">Department</label>
+                <input id="prof-department" type="text" class="input" />
+              </div>
+              <div class="form-group">
+                <label for="prof-year">Year</label>
+                <input id="prof-year" type="text" class="input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prof-bio">Bio</label>
+              <textarea id="prof-bio" class="textarea"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: fit-content">
+              Update Profile
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOOK SESSION MODAL -->
+    <div class="modal-backdrop" id="book-modal">
+      <div class="glass modal-card">
+        <div class="modal-header">
+          <h3>Book Skill Session</h3>
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="book-modal">
+            Close
+          </button>
+        </div>
+        <form id="book-session-form" class="form-grid">
+          <div class="form-group">
+            <label for="book-teacher-id">Teacher User ID</label>
+            <input id="book-teacher-id" type="text" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="book-skill-id">Skill</label>
+            <select id="book-skill-id" class="select" required></select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="book-date">Date</label>
+              <input id="book-date" type="date" class="input" required />
+            </div>
+            <div class="form-group">
+              <label for="book-time">Start Time (24h)</label>
+              <input id="book-time" type="time" class="input" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="book-duration">Duration (minutes)</label>
+              <input
+                id="book-duration"
+                type="number"
+                class="input"
+                min="15"
+                max="480"
+                value="60"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="book-mode">Mode</label>
+              <select id="book-mode" class="select">
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="book-notes">Notes / Learning Agenda</label>
+            <textarea
+              id="book-notes"
+              class="textarea"
+              placeholder="Topics you want to cover..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Confirm Booking Request</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- REVIEW MODAL -->
+    <div class="modal-backdrop" id="review-modal">
+      <div class="glass modal-card">
+        <div class="modal-header">
+          <h3>Submit Session Review</h3>
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="review-modal">
+            Close
+          </button>
+        </div>
+        <form id="review-form" class="form-grid">
+          <input type="hidden" id="review-session-id" />
+          <div class="form-group">
+            <label for="review-rating">Rating (1 - 5)</label>
+            <select id="review-rating" class="select" required>
+              <option value="5">5 — Exceptional</option>
+              <option value="4">4 — Very Good</option>
+              <option value="3">3 — Good</option>
+              <option value="2">2 — Fair</option>
+              <option value="1">1 — Needs Improvement</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="review-comment">Comment</label>
+            <textarea
+              id="review-comment"
+              class="textarea"
+              placeholder="Share constructive feedback..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- EDIT LISTING MODAL -->
+    <div class="modal-backdrop" id="edit-listing-modal">
+      <div class="glass modal-card">
+        <div class="modal-header">
+          <h3>Edit Listing</h3>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-close-modal="edit-listing-modal"
+          >
+            Close
+          </button>
+        </div>
+        <form id="edit-listing-form" class="form-grid">
+          <input type="hidden" id="edit-listing-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edit-listing-level">Level</label>
+              <select id="edit-listing-level" class="select">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-listing-mode">Mode</label>
+              <select id="edit-listing-mode" class="select">
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-listing-availability">Availability</label>
+            <input id="edit-listing-availability" type="text" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="edit-listing-description">Description</label>
+            <textarea id="edit-listing-description" class="textarea"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

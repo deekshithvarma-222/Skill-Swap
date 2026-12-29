@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap — Student Skill Exchange Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="home">
+    <div id="vanta-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark">S</span>
+          <span>SkillSwap</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/index.html" class="nav-link active">Home</a>
+          <a href="#how-it-works" class="nav-link">Explore</a>
+          <a href="/login.html" class="nav-link" id="nav-login-link">Login</a>
+          <a href="/login.html?mode=register" class="btn btn-primary btn-sm" id="nav-cta-link">
+            Get Started
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span>CONNECT • LEARN • GROW</span>
+            </div>
+            <h1 class="hero-title">
+              Learn a Skill. <span class="gradient-text">Share a Skill.</span> Grow Together.
+            </h1>
+            <p class="hero-subtitle">
+              A peer-to-peer campus skill exchange platform where students trade expertise—HTML for
+              Video Editing, UI Design for Public Speaking—backed by smart reciprocal match ranking,
+              clash-free session booking, and verified peer reviews.
+            </p>
+            <div class="hero-actions">
+              <a href="/login.html?mode=register" class="btn btn-primary">Start Swapping Skills</a>
+              <a href="/user-dashboard.html" class="btn btn-secondary">Open Dashboard</a>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-value">Smart Match</div>
+                <div class="metric-label">Reciprocal Swap Scoring</div>
+              </div>
+              <div>
+                <div class="metric-value">Zero Clashes</div>
+                <div class="metric-label">Time-Overlap Protection</div>
+              </div>
+              <div>
+                <div class="metric-value">Node Streams</div>
+                <div class="metric-label">CSV Export &amp; File Piping</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual glass" id="hero-visual">
+            <!-- Animated SVG skill-network renders immediately by default; Lottie mounts dynamically only if /animations/skillswap.json returns 200 JSON -->
+            <div id="hero-svg-fallback" class="skill-svg-stage" aria-label="Interconnected student skills network">
+              <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gradPurpleBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#3b82f6" />
+                  </linearGradient>
+                  <linearGradient id="gradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#22d3ee" />
+                    <stop offset="100%" stop-color="#7c3aed" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Orbit ring -->
+                <circle
+                  class="svg-orbit"
+                  cx="210"
+                  cy="180"
+                  r="128"
+                  stroke="rgba(167,139,250,0.26)"
+                  stroke-width="1.5"
+                  stroke-dasharray="8 8"
+                />
+
+                <!-- Connecting animated glowing lines -->
+                <line class="svg-link-line" x1="210" y1="180" x2="210" y2="52" stroke="#9f67ff" stroke-width="2" />
+                <line class="svg-link-line" x1="210" y1="180" x2="345" y2="128" stroke="#3b82f6" stroke-width="2" />
+                <line class="svg-link-line" x1="210" y1="180" x2="310" y2="292" stroke="#22d3ee" stroke-width="2" />
+                <line class="svg-link-line" x1="210" y1="180" x2="105" y2="292" stroke="#9f67ff" stroke-width="2" />
+                <line class="svg-link-line" x1="210" y1="180" x2="72" y2="128" stroke="#3b82f6" stroke-width="2" />
+
+                <!-- Center Hub -->
+                <g class="svg-hub-pulse">
+                  <circle cx="210" cy="180" r="58" stroke="rgba(167,139,250,0.38)" stroke-width="2" />
+                  <circle cx="210" cy="180" r="46" fill="url(#gradPurpleBlue)" opacity="0.95" />
+                  <text x="210" y="176" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">
+                    SKILL
+                  </text>
+                  <text x="210" y="194" text-anchor="middle" fill="#e0e7ff" font-size="12" font-weight="700">
+                    SWAP
+                  </text>
+                </g>
+
+                <!-- Node: Code -->
+                <g class="svg-node">
+                  <rect x="166" y="22" width="88" height="44" rx="14" fill="rgba(19,17,42,0.92)" stroke="#9f67ff" stroke-width="1.6" />
+                  <text x="210" y="49" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">
+                    &lt;/&gt; Code
+                  </text>
+                </g>
+
+                <!-- Node: Design -->
+                <g class="svg-node delay-1">
+                  <rect x="300" y="106" width="96" height="44" rx="14" fill="rgba(19,17,42,0.92)" stroke="#3b82f6" stroke-width="1.6" />
+                  <text x="348" y="133" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">
+                    Design
+                  </text>
+                </g>
+
+                <!-- Node: Video -->
+                <g class="svg-node delay-2">
+                  <rect x="266" y="272" width="96" height="44" rx="14" fill="rgba(19,17,42,0.92)" stroke="#22d3ee" stroke-width="1.6" />
+                  <text x="314" y="299" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">
+                    Video
+                  </text>
+                </g>
+
+                <!-- Node: Music -->
+                <g class="svg-node delay-3">
+                  <rect x="54" y="272" width="96" height="44" rx="14" fill="rgba(19,17,42,0.92)" stroke="#9f67ff" stroke-width="1.6" />
+                  <text x="102" y="299" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">
+                    Music
+                  </text>
+                </g>
+
+                <!-- Node: Speaking -->
+                <g class="svg-node delay-4">
+                  <rect x="20" y="106" width="106" height="44" rx="14" fill="rgba(19,17,42,0.92)" stroke="url(#gradCyan)" stroke-width="1.6" />
+                  <text x="73" y="133" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">
+                    Speaking
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2>How SkillSwap Works</h2>
+            <p>
+              Three streamlined steps from posting what you know to completing a verified
+              peer-to-peer learning session.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="glass-card step-card reveal">
+              <div class="step-num">01</div>
+              <h3>Connect</h3>
+              <p>
+                Create your student profile and publish listings for skills you offer and skills
+                you want to learn, with your preferred online or campus mode.
+              </p>
+            </article>
+
+            <article class="glass-card step-card reveal">
+              <div class="step-num">02</div>
+              <h3>Exchange</h3>
+              <p>
+                Our match engine ranks peers by skill compatibility, reciprocal two-way swaps
+                (+2 bonus), mode alignment, and verified ratings—then books clash-free sessions.
+              </p>
+            </article>
+
+            <article class="glass-card step-card reveal">
+              <div class="step-num">03</div>
+              <h3>Learn</h3>
+              <p>
+                Share study notes via streamed attachments, track session status lifecycles, export
+                your history as CSV, and build reputation with peer reviews.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

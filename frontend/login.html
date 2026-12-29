@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login &amp; Register — SkillSwap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="auth">
+    <div id="vanta-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark">S</span>
+          <span>SkillSwap</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/user-dashboard.html" class="nav-link">Dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-wrapper">
+      <section class="glass auth-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="form-grid">
+          <div>
+            <h2 style="margin-bottom: 0.25rem">Welcome back</h2>
+            <p class="muted">Sign in to access your SkillSwap workspace.</p>
+          </div>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              class="input"
+              placeholder="deekshith@skillswap.edu"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              class="input"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="form-grid hidden">
+          <div>
+            <h2 style="margin-bottom: 0.25rem">Create Student Account</h2>
+            <p class="muted">All self-registrations are safely assigned the student role.</p>
+          </div>
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" class="input" placeholder="Aarav Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">College Email</label>
+            <input
+              id="reg-email"
+              type="email"
+              class="input"
+              placeholder="aarav@skillswap.edu"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input
+              id="reg-password"
+              type="password"
+              class="input"
+              minlength="6"
+              placeholder="Choose a strong password"
+              required
+            />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-department">Department</label>
+              <input id="reg-department" type="text" class="input" placeholder="Computer Science" />
+            </div>
+            <div class="form-group">
+              <label for="reg-year">Year</label>
+              <input id="reg-year" type="text" class="input" placeholder="3rd Year" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-bio">Short Bio</label>
+            <textarea
+              id="reg-bio"
+              class="textarea"
+              placeholder="What do you love building or learning?"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">Create Account</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-box-title">Quick Demo Credentials (after npm run seed)</div>
+          <div class="demo-pills">
+            <button
+              type="button"
+              class="demo-pill"
+              data-demo-email="deekshith@skillswap.edu"
+              data-demo-pass="Student@123"
+            >
+              Deekshith (Student)
+            </button>
+            <button
+              type="button"
+              class="demo-pill"
+              data-demo-email="nikhil@skillswap.edu"
+              data-demo-pass="Student@123"
+            >
+              Nikhil (Student)
+            </button>
+            <button
+              type="button"
+              class="demo-pill"
+              data-demo-email="sandeep@skillswap.edu"
+              data-demo-pass="Student@123"
+            >
+              Sandeep (Student)
+            </button>
+            <button
+              type="button"
+              class="demo-pill"
+              data-demo-email="mod@skillswap.edu"
+              data-demo-pass="Mod@12345"
+            >
+              Moderator
+            </button>
+            <button
+              type="button"
+              class="demo-pill"
+              data-demo-email="admin@skillswap.edu"
+              data-demo-pass="Admin@12345"
+            >
+              Admin
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
